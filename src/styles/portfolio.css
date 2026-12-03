@@ -933,39 +933,13 @@ nav .btn {
   animation: drift 26s ease-in-out infinite alternate;
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 22px;
-}
-
-.pills button {
-  padding: 8px 20px;
-  border-radius: 99px;
-  border: 1px solid var(--bd);
-  background: var(--card);
-  color: var(--fg);
-  font-weight: 700;
-  font-size: 0.86rem;
-  transition: 0.3s;
-}
-
-#tropo[data-time='morning'] .pills button.on,
-#tropo[data-time='noon'] .pills button.on {
-  background: #0f172a;
-  color: #fff;
-}
-
-#tropo[data-time='sunset'] .pills button.on,
-#tropo[data-time='night'] .pills button.on {
-  background: #fff;
-  color: #0f172a;
-}
-
 #tropo h2,
 #tropo .lab {
   color: var(--fg);
+}
+
+#prj .vp2 {
+  margin-top: 26px;
 }
 
 .pc {

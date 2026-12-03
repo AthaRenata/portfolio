@@ -81,10 +81,20 @@ function ProjectPreview({ theme }) {
   );
 }
 
-function SkyLayers({ activePhase }) {
+function SkyLayers({ scaledPhase }) {
+  const lowerIdx = Math.floor(scaledPhase);
+  const upperIdx = Math.min(PHASES.length - 1, Math.ceil(scaledPhase));
+  const fraction = scaledPhase - lowerIdx;
+
+  const getOpacity = (idx) => {
+    if (idx === lowerIdx) return 1;
+    if (idx === upperIdx && upperIdx !== lowerIdx) return fraction;
+    return 0;
+  };
+
   return (
     <div id="skies" aria-hidden="true">
-      <div className={`sky${activePhase === 'morning' ? ' on' : ''}`} data-t="morning">
+      <div className="sky" data-t="morning" style={{ opacity: getOpacity(0) }}>
         <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="sm">
@@ -109,7 +119,7 @@ function SkyLayers({ activePhase }) {
         </svg>
       </div>
 
-      <div className={`sky${activePhase === 'noon' ? ' on' : ''}`} data-t="noon">
+      <div className="sky" data-t="noon" style={{ opacity: getOpacity(1) }}>
         <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="sn">
@@ -126,7 +136,7 @@ function SkyLayers({ activePhase }) {
         </svg>
       </div>
 
-      <div className={`sky${activePhase === 'sunset' ? ' on' : ''}`} data-t="sunset">
+      <div className="sky" data-t="sunset" style={{ opacity: getOpacity(2) }}>
         <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="ss">
@@ -167,7 +177,7 @@ function SkyLayers({ activePhase }) {
         </svg>
       </div>
 
-      <div className={`sky${activePhase === 'night' ? ' on' : ''}`} data-t="night">
+      <div className="sky" data-t="night" style={{ opacity: getOpacity(3) }}>
         <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="mg">
@@ -227,8 +237,9 @@ export function TroposphereProjects({ projects, onNotify, onModalChange }) {
   const dialogRef = useRef(null);
   const dragStartRef = useRef(null);
 
-  const phaseIndex = index % PHASES.length;
-  const currentPhase = PHASES[phaseIndex].key;
+  const progress = count > 1 ? index / (count - 1) : 0;
+  const scaledPhase = progress * (PHASES.length - 1);
+  const currentPhase = PHASES[Math.round(scaledPhase)].key;
 
   const goTo = useCallback(
     (nextIndex) => {
@@ -286,26 +297,11 @@ export function TroposphereProjects({ projects, onNotify, onModalChange }) {
         data-name="Troposphere"
         data-time={currentPhase}
       >
-        <SkyLayers activePhase={currentPhase} />
+        <SkyLayers scaledPhase={scaledPhase} />
 
         <div className="wrap" id="prj">
           <span className="lab">Selected Work</span>
           <h2>Shipped, from dawn to dusk.</h2>
-
-          <div className="pills" role="tablist" aria-label="Time of day project switcher">
-            {PHASES.map((phase, i) => (
-              <button
-                key={phase.key}
-                type="button"
-                role="tab"
-                aria-selected={phaseIndex === i}
-                className={phaseIndex === i ? 'on' : ''}
-                onClick={() => i < count && goTo(i)}
-              >
-                {phase.label}
-              </button>
-            ))}
-          </div>
 
           <div
             className="vp2"
