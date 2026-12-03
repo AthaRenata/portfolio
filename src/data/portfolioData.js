@@ -253,7 +253,6 @@ export const PORTFOLIO_DATA = {
     headline: "Let’s build something solid.",
     subtitle:
       "Product idea, engineering role, or team collab — drop a note. Usually reply within a day.",
-    email: "atharenata1@gmail.com",
     instagram: "https://www.instagram.com/atharenn._",
     linkedin: "https://www.linkedin.com/in/atha-renata",
     github: "https://github.com/AthaRenata",

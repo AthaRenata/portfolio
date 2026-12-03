@@ -65,12 +65,6 @@ export function UndergroundContact({
 
   const cards = [
     {
-      label: "Email · click to copy",
-      value: contact.email,
-      href: `mailto:${contact.email}`,
-      isCopy: true,
-    },
-    {
       label: "Instagram",
       value: contact.instagram
         .replace("https://www.", "")
